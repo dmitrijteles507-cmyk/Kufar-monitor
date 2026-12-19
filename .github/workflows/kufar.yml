@@ -1,15 +1,14 @@
-name: Check Kufar access
+name: Test Kufar search
 
-on:
+"on":
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Test Kufar
-        run: |
-          python -c "import urllib.request; print(urllib.request.urlopen('https://www.kufar.by', timeout=20).status)"
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Test Kufar search
+        run: python kufar_bot.py
