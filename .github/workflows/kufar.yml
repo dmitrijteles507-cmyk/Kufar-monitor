@@ -1,9 +1,10 @@
 name: Check Kufar access
 
-"on":
+on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
+  push:
+    branches:
+      - main
 
 jobs:
   check:
@@ -11,10 +12,4 @@ jobs:
     steps:
       - name: Test Kufar
         run: |
-          python - <<'PY'
-          import urllib.request
-          url = "https://www.kufar.by/l/kompyuternaya-tehnika?prc=r%3A0%2C25000&sort=lst.d"
-          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-          with urllib.request.urlopen(req, timeout=20) as r:
-              print("Kufar status:", r.status)
-          PY
+          python -c "import urllib.request; print(urllib.request.urlopen('https://www.kufar.by', timeout=20).status)"
